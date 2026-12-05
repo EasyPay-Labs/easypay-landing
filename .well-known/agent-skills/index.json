@@ -6,7 +6,7 @@
       "type": "skill-md",
       "description": "EasyPay payments — create products, payment links, invoices and request payouts via natural language. Use when the user mentions payment processing, Stripe, Mercury, crypto invoices, T-Bank, СБП, balance, payout, EasyPay, или просит «принять оплату», «создать платёжку», «выставить инвойс», «вывести деньги».",
       "url": "/.well-known/agent-skills/easypay/SKILL.md",
-      "digest": "sha256:cfe6b64accec8bf7670b405e9c022a4d0c38b1be7315a6852abde224b078302d"
+      "digest": "sha256:b5637cc34aefe08f4bb176c0ce1a7ecb66b1e32b58924a7b3ef3dfa36c838465"
     }
   ]
 }
