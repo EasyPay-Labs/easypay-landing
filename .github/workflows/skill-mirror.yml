@@ -1,0 +1,37 @@
+name: Verify skill mirror
+on:
+  pull_request:
+    paths:
+      - ".well-known/agent-skills/**"
+      - ".github/workflows/skill-mirror.yml"
+      - ".github/skill-source"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare the discovery entry, mirror and pinned public source
+        run: |
+          python -I - <<'PY'
+          import hashlib, json, pathlib, re, urllib.request
+          root = pathlib.Path(".well-known/agent-skills")
+          source = pathlib.Path(".github/skill-source").read_text().strip()
+          if not re.fullmatch("[0-9a-f]{40}", source):
+              raise SystemExit("Expected an immutable skill revision")
+          url = f"https://raw.githubusercontent.com/EasyPay-Labs/easypay-skill/{source}/SKILL.md"
+          with urllib.request.urlopen(url, timeout=30) as response:
+              original = response.read()
+          mirror = (root / "easypay/SKILL.md").read_bytes()
+          entry, = (s for s in json.loads((root / "index.json").read_text())["skills"] if s["name"] == "easypay")
+          if not mirror or mirror != original:
+              raise SystemExit("Mirror differs from the pinned skill. Update .github/skill-source when syncing.")
+          if entry["type"] != "skill-md" or entry["url"] != "/.well-known/agent-skills/easypay/SKILL.md":
+              raise SystemExit("Unexpected skill type or URL")
+          if entry["digest"] != "sha256:" + hashlib.sha256(mirror).hexdigest():
+              raise SystemExit("Discovery digest mismatch")
+          PY
