@@ -3,7 +3,7 @@
   "name": "tech.appload.mcp/easypay",
   "version": "0.3.0",
   "title": "EasyPay",
-  "description": "EasyPay payments — create products, payment links, invoices and request payouts via natural language. Stripe, Mercury, crypto (USDT/USDC), T-Bank; USD/EUR/RUB/CRYPTO balances and payouts.",
+  "description": "EasyPay payments — create products, payment links and invoices via natural language. Stripe, Mercury, crypto (USDT/USDC), T-Bank; USD/EUR/RUB/CRYPTO balances. Request payouts only in the EasyPay Mini App.",
   "websiteUrl": "https://easypay.thenextgen.store",
   "repository": {
     "url": "https://github.com/EasyPay-Labs/easypay-skill",
